@@ -12,21 +12,16 @@ export class UsuarioRepository {
 
             return JSON.parse(datos);            
         } catch (error) {
-            console.log(error);
-            return [];
+              return [];
         }
     }
 
     // Método para guardar usuarios | escribir datos
-    async guardarUsuarios(usuario: Usuario[]): Promise<void> {
+   async guardarUsuarios(usuarios: Usuario[]): Promise<void> {
         try {
-            await writeFile(
-                this.ruta,
-                JSON.stringify(usuario, null, 4)
-            );
-
+            await writeFile(this.ruta, JSON.stringify(usuarios, null, 4));
         } catch (error) {
-            console.log(error);
+            console.log("Error al guardar usuarios:", error);
         }
     }
 }

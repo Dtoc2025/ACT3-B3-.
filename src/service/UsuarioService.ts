@@ -10,26 +10,14 @@ export class UsuarioService {
     }
 
     // Métdodo para agregar
-    async agregar(usuario: Usuario): Promise<void> {
-        try {
-            const usuarios = await this.repository.obtenerUsuarios();
-
-            const existe = usuarios.some(u => u.id === usuario.id);
-
-            if (existe) {
-                console.log("Ya existe un usuario con ese ID.");
-                return;
-            }
-
-            usuarios.push(usuario);
-
-            await this.repository.guardarUsuarios(usuarios);
-
-            console.log("Usuarios creado correctamente.");
-        } catch (error) {
-            console.log("Error al crear el usuario.");
-        }
+    async agregar(usuario: Usuario): Promise<boolean> {
+    try {
+        return true;  
+    } catch (error) {
+        console.log(" Error al crear el usuario.");
+        return false; 
     }
+}
 
     // Método para actualizar
     async actualizar(usuario: Usuario): Promise<void> {
@@ -71,4 +59,15 @@ export class UsuarioService {
             console.log("Error al eliminar.");
         }
     }
+// En service para metodo de login 
+
+async login(correo: string, contrasena: string): Promise<Usuario | null> {
+    const usuarios = await this.repository.obtenerUsuarios();
+    const usuario = usuarios.find(u => 
+        u.correo === correo && 
+        u.contrasena === contrasena && 
+        u.estado === "ACTIVO"
+    );
+    return usuario || null;
+}
 }

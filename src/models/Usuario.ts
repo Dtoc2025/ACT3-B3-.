@@ -7,7 +7,7 @@ export interface Usuario {
     apellido: string;
     edad: number;
     correo: string;
-    contrasena: number;
+    contrasena: string;
     rol: Rol;
     estado: Estado;
 }
